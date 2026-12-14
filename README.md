@@ -1,6 +1,10 @@
-# Bulking Tracker
+# Intake
 
 Aplikasi pelacak nutrisi harian (kalori, protein, dan berat badan) untuk Android berbasis React Native + Expo dengan desain **Dark Telemetry** yang bersih, cepat, dan 100% menyimpan data secara lokal di perangkat (SQLite).
+
+## Filosofi Nama
+
+**Intake** diambil dari dua makna yang saling beririsan: saluran asupan bahan bakar pada mesin presisi (*mechanical intake*) dan asupan nutrisi harian (*nutritional intake*). Nama ini merepresentasikan tubuh manusia yang bekerja layaknya sistem presisi—di mana setiap kalori dan gram protein yang masuk adalah bahan bakar terukur untuk membentuk performa dan komposisi tubuh, baik pada fase *Cutting*, *Maintain*, maupun *Bulking*.
 
 ## Fitur Utama
 
@@ -14,13 +18,13 @@ Aplikasi pelacak nutrisi harian (kalori, protein, dan berat badan) untuk Android
 
 ## Cara Unduh & Install APK (GitHub Releases)
 
-1. Buka halaman **Releases** pada repositori GitHub ini.
+1. Buka halaman [GitHub Releases Intake](https://github.com/blubbaeri/intake/releases).
 2. Unduh file `.apk` versi terbaru dari bagian **Assets**.
 3. Install file `.apk` di perangkat Android (aktifkan *Install from unknown sources* jika diminta).
 
-## Cara Mendapatkan API Key Gemini Gratis (Saat Pertama Membuka Aplikasi)
+## Cara Mendapatkan API Key Gemini Gratis (Saat Pertama Membuka Intake)
 
-Aplikasi menggunakan sistem **BYOK (Bring Your Own Key)** sehingga setiap pengguna memakai kuota gratis Google AI Studio masing-masing:
+Intake menggunakan sistem **BYOK (Bring Your Own Key)** sehingga setiap pengguna memakai kuota gratis Google AI Studio masing-masing:
 
 1. Buka [Google AI Studio](https://aistudio.google.com/apikey) dan masuk dengan akun Google biasa (gratis, tanpa kartu kredit).
 2. Tekan tombol **Create API key**, lalu pilih proyek atau buat proyek baru.
@@ -33,8 +37,8 @@ Pastikan Node.js (v22+) sudah terpasang:
 
 ```bash
 # 1. Clone repositori
-git clone <url-repositori>
-cd bulking-tracker
+git clone https://github.com/blubbaeri/intake.git
+cd intake
 
 # 2. Install dependensi
 npm install

@@ -722,7 +722,7 @@ export default function HomeScreen() {
         }
       />
 
-      {/* Modal Panduan Bulking Tracker */}
+      {/* Modal Panduan Intake */}
       <GuidebookModal
         visible={guidebookVisible}
         onClose={() => setGuidebookVisible(false)}

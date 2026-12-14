@@ -10,8 +10,8 @@ interface GuidebookModalProps {
 
 const GUIDE_SECTIONS: { title: string; body: string }[] = [
   {
-    title: 'Tujuan Aplikasi',
-    body: 'Membantu mencapai target surplus kalori dan kecukupan protein harian secara konsisten untuk menaikkan berat badan terukur.',
+    title: 'Tujuan Intake',
+    body: 'Membantu mencapai target kalori harian (Cutting, Maintain, atau Bulking) dan kecukupan protein secara konsisten dan terukur.',
   },
   {
     title: 'Quick Menu',
@@ -72,7 +72,7 @@ export function GuidebookModal({ visible, onClose }: GuidebookModalProps) {
           <View className="flex-row items-center gap-2.5">
             <BookOpen color="#F97316" size={18} strokeWidth={1.75} />
             <Text className="text-base font-semibold text-[#F3F4F6]">
-              Panduan Bulking Tracker
+              Panduan Intake
             </Text>
           </View>
           <Pressable

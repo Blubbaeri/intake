@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Bulking Tracker",
+    "name": "Intake",
     "slug": "bulking-tracker",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -51,8 +51,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Izinkan Bulking Tracker mengakses galeri untuk memilih foto makanan.",
-          "cameraPermission": "Izinkan Bulking Tracker menggunakan kamera untuk memotret makanan."
+          "photosPermission": "Izinkan Intake mengakses galeri untuk memilih foto makanan.",
+          "cameraPermission": "Izinkan Intake menggunakan kamera untuk memotret makanan."
         }
       ],
       [

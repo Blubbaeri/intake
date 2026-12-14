@@ -53,7 +53,7 @@ export async function requestNotificationPermission(): Promise<boolean> {
     if (Platform.OS === 'android') {
       try {
         await Notifications.setNotificationChannelAsync('bulking-reminders', {
-          name: 'Pengingat Bulking',
+          name: 'Pengingat Intake',
           importance: Notifications.AndroidImportance.HIGH,
           vibrationPattern: [0, 250, 250, 250],
           lightColor: '#F97316',
@@ -102,7 +102,7 @@ export async function syncDailyNotifications(
 
       await Notifications.scheduleNotificationAsync({
         content: {
-          title: item.label || 'Pengingat Bulking',
+          title: item.label || 'Pengingat Intake',
           body: `Jadwal ${item.waktu} - Catat asupan kalori dan protein harianmu.`,
           sound: true,
         },
