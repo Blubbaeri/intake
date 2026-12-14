@@ -1,56 +1,58 @@
-# Welcome to your Expo app 👋
+# Bulking Tracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplikasi pelacak nutrisi harian (kalori, protein, dan berat badan) untuk Android berbasis React Native + Expo dengan desain **Dark Telemetry** yang bersih, cepat, dan 100% menyimpan data secara lokal di perangkat (SQLite).
 
-## Get started
+## Fitur Utama
 
-1. Install dependencies
+- **Scan Makanan AI:** Ambil foto dari kamera atau pilih dari galeri agar Gemini Vision mengestimasi kalori & protein tiap lauk secara otomatis, lengkap dengan pengali porsi (`0.75x`, `1x`, `1.5x`), edit item, dan peringatan bahan pantangan.
+- **Catat Manual Multi-Card:** Tulis beberapa makanan sekaligus dalam satu teks (contoh: `"nasi putih 1 porsi, ayam goreng paha, es teh manis"`), biarkan AI memecahnya menjadi kartu item terpisah yang bisa diedit/dihapus sebelum disimpan, atau tambahkan card kosong secara manual.
+- **3 Fase Program (`Cutting` / `Maintain` / `Bulking`):** Kalkulator BMR & TDEE lokal (Mifflin-St Jeor) yang menyesuaikan target kalori dan protein harian secara instan dan offline.
+- **1-Tap Quick Log & Katalog Gizi:** Simpan menu rutin agar bisa dicatat sekali ketuk, plus arsip otomatis hasil perhitungan AI (`nutrition_cache`) lengkap dengan pencarian dan pengurutan.
+- **Navigator Tanggal & Riwayat Harian:** Catat dan tinjau log makan untuk hari ini, kemarin, maupun tanggal-tanggal sebelumnya dari tab **Hari Ini** dan **Recap**.
+- **100% Offline SQLite & Privasi Terjaga:** Seluruh profil, log makan, berat badan, dan API Key disimpan secara lokal di perangkat tanpa server pihak ketiga.
+- **Dark Telemetry UI:** Palet kontras tinggi (`#0A0B0E`, `#12151B`, `#F97316`, `#38BDF8`), angka `tabular-nums`, dan animasi ringan 60fps.
 
-   ```bash
-   npm install
-   ```
+## Cara Unduh & Install APK (GitHub Releases)
 
-2. Start the app
+1. Buka halaman **Releases** pada repositori GitHub ini.
+2. Unduh file `.apk` versi terbaru dari bagian **Assets**.
+3. Install file `.apk` di perangkat Android (aktifkan *Install from unknown sources* jika diminta).
 
-   ```bash
-   npx expo start
-   ```
+## Cara Mendapatkan API Key Gemini Gratis (Saat Pertama Membuka Aplikasi)
 
-In the output, you'll find options to open the app in a
+Aplikasi menggunakan sistem **BYOK (Bring Your Own Key)** sehingga setiap pengguna memakai kuota gratis Google AI Studio masing-masing:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+1. Buka [Google AI Studio](https://aistudio.google.com/apikey) dan masuk dengan akun Google biasa (gratis, tanpa kartu kredit).
+2. Tekan tombol **Create API key**, lalu pilih proyek atau buat proyek baru.
+3. Salin kode kunci yang muncul (berawalan `AIzaSy...`).
+4. Tempelkan pada kolom **Kunci Akses AI** di halaman Onboarding (atau ubah kapan saja di tab **Profil**).
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Menjalankan Proyek Secara Lokal (Development)
 
-## Get a fresh project
-
-When you're ready, run:
+Pastikan Node.js (v22+) sudah terpasang:
 
 ```bash
-npm run reset-project
+# 1. Clone repositori
+git clone <url-repositori>
+cd bulking-tracker
+
+# 2. Install dependensi
+npm install
+
+# 3. (Opsional) Salin file .env.example menjadi .env dan isi API Key lokal
+cp .env.example .env
+
+# 4. Jalankan server Expo
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+### Build APK dengan EAS
 
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Build pribadi (menggunakan environment `preview`):
+  ```bash
+  eas build -p android --profile preview
+  ```
+- Build publik (tanpa API Key tertanam / BYOK murni):
+  ```bash
+  eas build -p android --profile public
+  ```

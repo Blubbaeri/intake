@@ -1,41 +1,56 @@
-This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
+# UI/UX Design System & Anti-AI Guardrails (Dark Telemetry Theme)
 
-## Expo has changed — do not trust your training data
+Role: Senior Mobile Product Designer & React Native Engineer.
+Stack: React Native, Expo (Expo Router di folder `src/app/`), TypeScript, NativeWind, `lucide-react-native`.
+Visual Direction: Dark Telemetry / Sports Utility (terinspirasi dari Strava dan RideCheck: bersih, kontras tinggi, presisi data, bebas dekorasi berlebihan).
 
-Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:
+---
 
-1. Read the major version of the `expo` package in `package.json`.
-2. Fetch the matching versioned docs: `https://docs.expo.dev/versions/v<major>.0.0/`
-3. For anything else, fetch https://docs.expo.dev/llms.txt — an index of all Expo docs with corrections to common LLM misconceptions. Follow its links to the specific page you need; never answer from memory.
+## 1. Aturan Struktur Project (Wajib)
+- Root Expo Router berada di dalam folder **`src/app/`** (bukan `app/` di luar `src/`). Jangan pernah membuat folder `app/` baru di root project.
+- Pastikan baris pertama di `src/app/_layout.tsx` selalu mengimpor `../../global.css`.
 
-## Commands
+---
 
-Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
+## 2. Larangan Keras (Strict Anti-Patterns)
+- **DILARANG menggunakan emoji** di mana pun pada elemen UI (judul, tombol, badge, tab bar, placeholder, alert, maupun empty state). Gunakan ikon vektor monokrom dari `lucide-react-native` (`strokeWidth: 1.75`).
+- **DILARANG menggunakan warna default signature AI** seperti `indigo-*`, `violet-*`, `purple-*`, `pink-*`, atau `blue-600`.
+- **DILARANG menggunakan gradasi warna-warni dekoratif** (`LinearGradient` / `bg-gradient-*`) pada card, tombol, teks, maupun background.
+- **DILARANG menggunakan drop shadow tebal** (`shadow-md`, `shadow-lg`, `shadow-xl`, atau `elevation` tinggi). Pisahkan kontainer memakai perbedaan warna surface dan garis batas tipis `1px` (`border`).
+- **DILARANG membuat card bertumpuk** (card di dalam card). Maksimal 1 level kontainer.
+- **DILARANG menulis microcopy motivasi klise** (contoh dilarang: "Ayo semangat!", "Luar biasa!", "Perjalanan sehatmu dimulai!"). Gunakan bahasa Indonesia ringkas, faktual, dan langsung ke angka.
 
-```bash
-npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
-npx expo start              # start the dev server
-npx expo lint               # lint
-npx tsc --noEmit            # typecheck
-npx expo-doctor             # diagnose dependency and config issues
-npx expo install --fix      # fix incompatible package versions
-```
+---
 
-Run lint and typecheck before declaring any task done.
+## 3. Sistem Warna (Strava / RideCheck Inspired Dark Palette)
+- **Canvas Utama (`bg-main`):** `#0A0B0E` (Obsidian Black)
+- **Surface / Card (`bg-surface`):** `#12151B` (Dark Slate)
+- **Surface Elevated / Input (`bg-elevated`):** `#1A1E26`
+- **Border / Divider (`border-subtle`):** `#252A34` (`1px solid`)
+- **Teks Utama (`text-primary`):** `#F3F4F6`
+- **Teks Sekunder / Metadata (`text-secondary`):** `#8B949E`
+- **Aksen Utama & Kalori (`accent-primary`):** `#F97316` (Signal Orange — dipakai untuk tombol CTA utama, tab aktif, dan progress bar Kalori)
+- **Aksen Protein (`accent-protein`):** `#38BDF8` (Electric Cyan — khusus untuk progress bar dan angka Protein)
+- **Status Target Tercapai (`status-success`):** `#22C55E` (Emerald — hanya muncul saat target surplus harian 100% tercapai atau indikator hari sukses di Recap)
+- **Status Hapus / Warning (`status-danger`):** `#EF4444`
 
-## Navigation & Routing
+---
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
+## 4. Tipografi & Presisi Angka
+- **Hierarki Ukuran:**
+  - Angka KPI Utama (Kalori): `text-3xl font-bold tracking-tight text-[#F3F4F6]`
+  - Angka KPI Sekunder (Protein): `text-xl font-bold tracking-tight text-[#F3F4F6]`
+  - Judul Layar: `text-lg font-semibold tracking-tight text-[#F3F4F6]`
+  - Label Section (Overline): `text-xs font-medium uppercase tracking-wider text-[#8B949E]`
+  - Body / Nama Menu: `text-sm font-medium text-[#F3F4F6]`
+  - Metadata / Sisa Kurang: `text-xs text-[#8B949E]`
+- **Tabular Numbers (Wajib):** Semua angka kalori, protein, gramasi, dan berat badan wajib memakai class `tabular-nums` (`fontVariant: ['tabular-nums']`) agar kolom angka rata lurus vertikal.
 
-## Building with EAS
+---
 
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
-Docs: https://docs.expo.dev/eas/index.md
-
-## Rules
-
-- If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
-- Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+## 5. Layout, Spacing & Konsistensi Radius
+- **Spacing:** Padding layar standar `px-4`, jarak antar section `gap-4` atau `gap-5`, padding internal card `p-4`.
+- **Border Radius:**
+  - Card & Bottom Sheet: `rounded-xl` (`12px`)
+  - Input & Tombol Utama: `rounded-lg` (`8px`)
+  - Pill / Chip: `rounded-md` (`6px`)
